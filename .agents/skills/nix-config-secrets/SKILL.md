@@ -8,7 +8,7 @@ description:
 
 # Working with secrets
 
-Secrets are age-encrypted files in the private repository `~/codes/nix-secrets`
+Secrets are age-encrypted files in the private repository `~/nix-secrets`
 (`git@github.com:peop1eTHU/nix-secrets.git`), pulled in as the `mysecrets` flake input and declared
 here in `secrets/nixos.nix` and `secrets/darwin.nix`. No secret value or ciphertext is ever stored
 in this public repository.
@@ -17,7 +17,7 @@ Read [secrets/README.md](../../../secrets/README.md) for the concepts and the re
 
 ## Which flow a file belongs to
 
-Two age flows live in `~/codes/nix-secrets`, and a file belongs to exactly one.
+Two age flows live in `~/nix-secrets`, and a file belongs to exactly one.
 
 - **agenix** (`secrets.nix`): static and one-way, repository → host, decrypted at activation.
   Consumed as `/run/agenix/<name>` or an `environment.etc` copy; needs a `flake.lock` bump.
@@ -32,9 +32,9 @@ rebuild and switch on every desktop.
 
 Nothing in this flake evaluates the sync flow: no `secrets.nix` entry, no `agenix -r`, no lock bump,
 so the three-step order in §2 does not apply to it. Its manifest and file list live in
-`~/codes/nix-secrets/dotfiles/`; this repository carries the pointer, never the inventory. Do not
-list synced paths here or copy one into a Nix module. The flow covers the desktops only; do not set
-it up on a server or a cluster node.
+`~/nix-secrets/dotfiles/`; this repository carries the pointer, never the inventory. Do not list
+synced paths here or copy one into a Nix module. The flow covers the desktops only; do not set it up
+on a server or a cluster node.
 
 `nushell-secrets.nu` already moved to `~/.secrets/nushell-secrets.nu`. It has no agenix entry and
 must not get one back.
@@ -75,7 +75,7 @@ must not get one back.
 
 ## 1. Where the pieces live
 
-- Recipient list, encrypted files, `agenix` CLI: `~/codes/nix-secrets` (private;
+- Recipient list, encrypted files, `agenix` CLI: `~/nix-secrets` (private;
   `git@github.com:peop1eTHU/nix-secrets.git`)
 - The pinned revision of that repository: `flake.lock`, input `mysecrets`
 - Declaration (file, mode/owner, `/etc` copy): `secrets/nixos.nix`, `secrets/darwin.nix`
@@ -84,26 +84,26 @@ must not get one back.
 - Consumers: modules reading `config.age.secrets."<name>".path` (default `/run/agenix/<name>`)
 - Decryption key: `age.identityPaths` — the host's SSH host key; `/persistent/etc/ssh/...` on a
   preservation host
-- Secret-bearing dotfiles edited in place: `~/codes/nix-secrets/dotfiles/` — private, not a flake
-  input, no entry in `secrets.nix`
+- Secret-bearing dotfiles edited in place: `~/nix-secrets/dotfiles/` — private, not a flake input,
+  no entry in `secrets.nix`
 
 The private repository keeps its `.age` files in `desktop/` (only desktops decrypt them), `server/`
 (any server), and `certs/`; `public/` holds publishable plaintext, not `.age`.
 
 ## 2. Add or change a secret
 
-Do the mechanical work yourself: edit `secrets.nix` in `~/codes/nix-secrets`, run the
-non-interactive steps, bump the lock, and add the declaration and consumer. For a new secret, or a
-full replacement, pipe the plaintext into the `replace` recipe: it removes the target first, so
-agenix only encrypts and needs no `sudo`. Hand back only what needs a human: the partial `edit` and
-the `rekey` recipes in [`secrets/Justfile`](../../../secrets/Justfile) (they decrypt the current
-value, so they handle key material, `$EDITOR`, and `sudo`) and anything else under `sudo`. Commits
-and pushes follow the global git rules.
+Do the mechanical work yourself: edit `secrets.nix` in `~/nix-secrets`, run the non-interactive
+steps, bump the lock, and add the declaration and consumer. For a new secret, or a full replacement,
+pipe the plaintext into the `replace` recipe: it removes the target first, so agenix only encrypts
+and needs no `sudo`. Hand back only what needs a human: the partial `edit` and the `rekey` recipes
+in [`secrets/Justfile`](../../../secrets/Justfile) (they decrypt the current value, so they handle
+key material, `$EDITOR`, and `sudo`) and anything else under `sudo`. Commits and pushes follow the
+global git rules.
 
-1. In `~/codes/nix-secrets`, add the file under `desktop/` or `server/` with a matching
-   `secrets.nix` entry, keyed by that exact path (e.g. `"./desktop/xxx.age"`), and the recipient set
-   from core rule 3. Then encrypt it with the `replace` recipe (§3); ask the user only when the
-   plaintext has to come from an interactive session.
+1. In `~/nix-secrets`, add the file under `desktop/` or `server/` with a matching `secrets.nix`
+   entry, keyed by that exact path (e.g. `"./desktop/xxx.age"`), and the recipient set from core
+   rule 3. Then encrypt it with the `replace` recipe (§3); ask the user only when the plaintext has
+   to come from an interactive session.
 2. Here: `just upp mysecrets` (commits the lock) or `nix flake update mysecrets` (leaves it for you
    to commit). `git diff flake.lock` should show only `mysecrets` moving.
 3. Add its path, group defaults, platform and mode/owner policy to `secrets/catalog.nix`; the shared
@@ -118,7 +118,7 @@ Changing only a secret's value is steps 1, 2, and the deploy: use `replace` for 
 
 ## 3. The private repository
 
-The agenix operations run against `~/codes/nix-secrets`. Their single source is
+The agenix operations run against `~/nix-secrets`. Their single source is
 [`secrets/Justfile`](../../../secrets/Justfile), which pins the identity, option order, and
 `$EDITOR`; run them from this repository's root and keep each path identical to its key in
 `secrets.nix`:

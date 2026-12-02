@@ -23,8 +23,8 @@ NixOS aarch64 guest running under UTM on an Apple Silicon Mac, with the QEMU bac
 
 3. Put the agenix host key in place _before_ installing, so the first boot can decrypt
    `/run/agenix/nix-access-tokens` once the secrets group is turned on. The identity is
-   `~/Documents/nix-secrets/reminix_host_ed25519` on the Mac; the matching `.pub` is a recipient in
-   that repo's `secrets.nix`.
+   `~/nix-secrets/reminix_host_ed25519` on the Mac; the matching `.pub` is a recipient in that
+   repo's `secrets.nix`.
 
 4. Partition and install:
 

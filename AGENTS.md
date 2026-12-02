@@ -14,8 +14,8 @@ projects live in [agents/](./agents/README.md).
 - `vars/` and `lib/` provide shared values and helpers. Use `myvars` and existing abstractions
   instead of hardcoding usernames or paths.
 - `secrets/` contains agenix definitions. The encrypted `.age` files live in the private
-  `~/codes/nix-secrets` repository, never in this public one — never copy a `.age` file here. Use
-  the `nix-config-secrets` skill.
+  `~/nix-secrets` repository, never in this public one — never copy a `.age` file here. Use the
+  `nix-config-secrets` skill.
 - `overlays/` and `hardening/` hold package overlays and hardened (nixpak/bwrap) wrappers.
 - Desktop (Niri and Noctalia) config is mostly out-of-store symlinks that hot-reload without a
   rebuild; use the `nix-config-desktop` skill before changing it.
@@ -131,8 +131,8 @@ container configurations below are templates; their repository names do not esta
   networking, VM images, or cluster addons usually change both repositories together.
 - `~/codes/containers` — container images consumed by k8s-gitops; a tag bump is often a two-repo
   change.
-- `~/codes/nix-secrets` — the private agenix store behind `secrets/` and the `mysecrets` input:
-  ciphertext and recipient rules for the secrets declared here.
+- `~/nix-secrets` — the private agenix store behind `secrets/` and the `mysecrets` input: ciphertext
+  and recipient rules for the secrets declared here.
 - `wallpapers`, `nur-ryan4yin`, `pyclipsync`, `nu_scripts`, `mattpocock-skills`, `i-have-adhd` —
   upstream flake inputs retained for downloads. Their owners are not deployment or push targets;
   inspect `flake.nix` before updating a source.

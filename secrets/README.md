@@ -110,7 +110,7 @@ a blanket chown over `/etc/agenix/*` would make the root-only secrets readable b
 
 > The encrypted `.age` files and `secrets.nix` live in my private `nix-secrets` repository. The
 > `Justfile` referenced below lives in this repository and runs its recipes with `working-directory`
-> set to a local `~/codes/nix-secrets` checkout, so invoke it from this repository's root.
+> set to a local `~/nix-secrets` checkout, so invoke it from this repository's root.
 
 This task is accomplished using the [agenix](https://github.com/ryantm/agenix) CLI tool with the
 `./secrets.nix` file in the private `nix-secrets` repository, so you need to have it installed

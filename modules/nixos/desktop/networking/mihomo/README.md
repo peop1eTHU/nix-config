@@ -38,8 +38,8 @@ Rule order: `private_domains`, your `rules`, imported rules, then `policy.yaml`,
 ## Clash Verge on macOS
 
 The Mac (`frieren`) runs the same policy through Clash Verge Rev rather than the native service.
-`sources.yaml` and the inline proxy yaml reach it via the encrypted dotfiles sync
-(`~/codes/nix-secrets`, `just restore`); the generated config is built on the Mac and never synced:
+`sources.yaml` and the inline proxy yaml reach it via the encrypted dotfiles sync (`~/nix-secrets`,
+`just restore`); the generated config is built on the Mac and never synced:
 
 ```sh
 just mihomo-verge        # generate, validate with verge-mihomo -t, install as a local profile
