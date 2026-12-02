@@ -5,6 +5,8 @@
   workPermissions = true;
   workLinkPresent = true;
   noImplicitToken = true;
+  tokenOnly = true;
+  tokenInclude = true;
   missingRustfsRejected = true;
   disabledRustfsSkipsSecret = true;
   missingK3sRejected = true;

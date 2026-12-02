@@ -42,6 +42,10 @@ let
           modules.secrets.server.operation.enable = false;
           modules.secrets.preservation.enable = false;
           modules.secrets.publicKeys.enable = false;
+          # Only secret whose ciphertext exists in the private repository; the
+          # groups above stay off because their files are still commented out
+          # there. Without the token, GitHub rate-limits flake input updates.
+          modules.secrets.items.nix-access-tokens.enable = true;
         }
       ];
     home-modules = map mylib.relativeToRoot [

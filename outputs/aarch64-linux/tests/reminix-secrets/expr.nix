@@ -6,10 +6,19 @@
 }:
 let
   outputs = inputs.self;
-  work = outputs.nixosConfigurations.reminix.extendModules {
-    modules = [ { modules.secrets.items.work-gitconfig.enable = true; } ];
+  # reminix now deploys nix-access-tokens, so the secret-free baseline the
+  # cases below need is the host with that one item turned back off.
+  noToken = {
+    modules.secrets.items.nix-access-tokens.enable = lib.mkForce false;
   };
-  base = outputs.nixosConfigurations.reminix.config;
+  work = outputs.nixosConfigurations.reminix.extendModules {
+    modules = [
+      noToken
+      { modules.secrets.items.work-gitconfig.enable = true; }
+    ];
+  };
+  base = (outputs.nixosConfigurations.reminix.extendModules { modules = [ noToken ]; }).config;
+  actual = outputs.nixosConfigurations.reminix.config;
   rustOff = outputs.nixosConfigurations.youko.extendModules {
     modules = [ { modules.secrets.items."rustfs.env".enable = false; } ];
   };
@@ -48,6 +57,8 @@ in
     && cfg.environment.etc."agenix/work-gitconfig".mode == "0400";
   workLinkPresent = cfg.home-manager.users.${myvars.username}.home.file ? "work/.gitconfig";
   noImplicitToken = !(lib.hasInfix "!include" cfg.nix.extraOptions);
+  tokenOnly = builtins.attrNames actual.age.secrets == [ "nix-access-tokens" ];
+  tokenInclude = lib.hasInfix "!include" actual.nix.extraOptions;
   missingRustfsRejected = rejected rustOff.config.services.rustfs.environmentFile;
   disabledRustfsSkipsSecret =
     rustServiceOff.options.services.rustfs.environmentFile.definitions == [ ];
