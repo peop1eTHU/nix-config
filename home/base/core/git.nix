@@ -96,4 +96,11 @@
 
   # Git terminal UI (written in go).
   programs.lazygit.enable = true;
+
+  # Refresh the theme path even when a terminal inherits the previous session's Home Manager guard.
+  programs.nushell.environmentVariables =
+    lib.optionalAttrs (config.home.sessionVariables ? LG_CONFIG_FILE)
+      {
+        inherit (config.home.sessionVariables) LG_CONFIG_FILE;
+      };
 }
