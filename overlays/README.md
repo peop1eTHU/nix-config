@@ -13,7 +13,7 @@ overlays/
 ├── default.nix            # Entrypoint for all overlays
 ├── computer-use-linux.nix # computer-use-linux from ryan4yin/nur-packages
 ├── cua-driver.nix         # cua-driver from ryan4yin/nur-packages
-├── language-docker.nix    # Haskell dependency bounds workaround (WA-043)
+├── hadolint.nix           # Haskell dependency bounds workaround (WA-043)
 └── smartctl-exporter/     # smartctl_exporter pinned to the #329 fix
     └── default.nix
 ```
