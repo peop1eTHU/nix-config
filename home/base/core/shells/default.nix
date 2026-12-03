@@ -9,5 +9,8 @@
   programs.nushell = {
     enable = true;
     configFile.source = ./config.nu;
+    # Keep the pre-26.11 default: session variables already reach nushell
+    # through the `~/.profile` above, so loading them again would duplicate them.
+    loadSessionVariables = false;
   };
 }

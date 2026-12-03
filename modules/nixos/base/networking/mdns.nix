@@ -27,10 +27,14 @@ in
     services.avahi = {
       enable = true;
       nssmdns4 = true;
-      publish = {
-        enable = true;
-        domain = true;
-        userServices = true;
+      # The `publish.*` convenience options are obsolete; write the daemon
+      # settings directly. Publishing addresses is what `userServices = true`
+      # used to imply.
+      settings.publish = {
+        disable-publishing = false;
+        disable-user-service-publishing = false;
+        publish-addresses = true;
+        publish-domain = true;
       };
     };
 
