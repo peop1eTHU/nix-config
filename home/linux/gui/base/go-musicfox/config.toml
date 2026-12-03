@@ -344,7 +344,8 @@ autoStart = true
 # `mpv` 引擎专属配置，需要安装 mpv
 [player.mpv]
 # mpv 可执行文件的路径，如果为空，则在系统 PATH 中查找
-bin = "mpv"
+# Musicfox publishes MPRIS metadata itself; its mpv backend must not register a second player.
+bin = "@mpv@"
 
 # `dlna` 引擎专属配置
 [player.dlna]
