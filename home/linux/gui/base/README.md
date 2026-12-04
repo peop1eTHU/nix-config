@@ -36,6 +36,9 @@ out of the repository.
 `noctalia config export` prints the merged user config and `noctalia config validate` checks a file.
 Application theming stays with `catppuccin/nix`, so Noctalia's theme templates are disabled.
 
+The Lyrics bar widget reads musicfox's MPRIS lyrics. Its pinned plugin and `lyrics.toml` are managed
+by [`noctalia/default.nix`](./noctalia/default.nix) and take effect on Home Manager activation.
+
 ### Component Replacement
 
 Noctalia consolidates functionality that previously required multiple tools:
