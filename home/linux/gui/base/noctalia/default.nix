@@ -51,6 +51,9 @@ in
           "clock"
           "lyrics"
         ];
+        bar.main.end =
+          lib.filter (widget: widget != "media")
+            (lib.importTOML ./config/config.toml).bar.main.end;
         widget.lyrics = {
           type = "h465855hgg/lyrics:lyrics";
           display_mode = "lyrics";
@@ -60,7 +63,7 @@ in
           show_cover = false;
           show_glyph = true;
           selector_enabled = false;
-          hide_when_paused = true;
+          hide_when_paused = false;
           hide_when_no_lyrics = true;
           max_chars = 24;
         };
