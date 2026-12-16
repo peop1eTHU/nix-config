@@ -7,19 +7,13 @@
 }:
 let
   lyricsSource = pkgs.fetchFromGitHub {
-    name = "source";
+    name = "noctalia-lyrics-1.3.0";
     owner = "noctalia-dev";
-    repo = "community-plugins";
-    rev = "864aca42e1e38f8b6041f0139455d168049b3ae6";
-    hash = "sha256-oF0kdGaqUhd2q4draUFm1BCXARBZWNNba5F6sqTqHio=";
+    repo = "official-plugins";
+    rev = "d654bef80e9b657b333242c0e112d349db1b2ce2";
+    sparseCheckout = [ "lyrics" ];
+    hash = "sha256-V2NeagFHaoEWzidw6sv+rttaWSMIuU1JLJY6Z4QTMYs=";
   };
-  lyricsPlugin = pkgs.runCommand "noctalia-lyrics-1.8.0" { } ''
-    cp -r ${lyricsSource}/lyrics $out
-    chmod -R u+w $out
-    # WA-045: line-synced MPRIS lyrics do not need the upstream 33 ms animation tick.
-    substituteInPlace $out/lyrics.luau \
-      --replace-fail 'noctalia.setUpdateInterval(33)' 'noctalia.setUpdateInterval(250)'
-  '';
 in
 {
   # Use the upstream Home Manager module (shipped by home-manager itself) for
@@ -36,17 +30,12 @@ in
   xdg.configFile."noctalia/config.toml".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix-config/home/linux/gui/base/noctalia/config/config.toml";
 
-  # The local source takes precedence over the community catalog and stays pinned in the store.
-  xdg.dataFile."noctalia/plugins/lyrics".source = lyricsPlugin;
+  # The local source takes precedence over the official catalog and stays pinned in the store.
+  xdg.dataFile."noctalia/plugins/lyrics".source = "${lyricsSource}/lyrics";
   xdg.configFile."noctalia/lyrics.toml".source =
     (pkgs.formats.toml { }).generate "noctalia-lyrics.toml"
       {
-        plugins.enabled = [ "h465855hgg/lyrics" ];
-        plugin_settings."h465855hgg/lyrics" = {
-          lyrics_source = "mpris";
-          player_allowlist = [ "musicfox*" ];
-          candidate_mode = "best";
-        };
+        plugins.enabled = [ "noctalia/lyrics" ];
         bar.main.center = [
           "clock"
           "lyrics"
@@ -55,17 +44,16 @@ in
           lib.filter (widget: widget != "media")
             (lib.importTOML ./config/config.toml).bar.main.end;
         widget.lyrics = {
-          type = "h465855hgg/lyrics:lyrics";
-          display_mode = "lyrics";
-          animation = "none";
-          karaoke_enabled = false;
-          show_cues = false;
-          show_cover = false;
+          type = "noctalia/lyrics:bar";
+          display_mode = "toggle";
+          auto_size = true;
+          min_width = 100;
+          max_width = 360;
           show_glyph = true;
-          selector_enabled = false;
-          hide_when_paused = false;
+          hide_when_no_media = true;
+          hide_when_idle = false;
+          hide_when_loading = false;
           hide_when_no_lyrics = true;
-          max_chars = 24;
         };
       };
 
