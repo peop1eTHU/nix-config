@@ -36,13 +36,9 @@ in
     (pkgs.formats.toml { }).generate "noctalia-lyrics.toml"
       {
         plugins.enabled = [ "noctalia/lyrics" ];
-        bar.main.center = [
-          "clock"
-          "lyrics"
-        ];
-        bar.main.end =
-          lib.filter (widget: widget != "media")
-            (lib.importTOML ./config/config.toml).bar.main.end;
+        bar.main.end = map (
+          widget: if widget == "media" then "lyrics" else widget
+        ) (lib.importTOML ./config/config.toml).bar.main.end;
         widget.lyrics = {
           type = "noctalia/lyrics:bar";
           display_mode = "toggle";
